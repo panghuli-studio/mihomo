@@ -1,11 +1,11 @@
-# Daily check of upstream MetaCubeX/mihomo. When the tracked branch has commits that
+# Weekly check of upstream MetaCubeX/mihomo. When the tracked branch has commits that
 # `dev` lacks, open (or refresh) one issue describing them; a human decides whether to
 # merge. Only one such issue stays open: later runs edit it instead of opening another.
 name: panghuli upstream watch
 
 on:
   schedule:
-    - cron: "17 1 * * *" # 09:17 Asia/Shanghai
+    - cron: "17 1 * * 1" # 09:17 Asia/Shanghai
   workflow_dispatch:
     inputs:
       branch:

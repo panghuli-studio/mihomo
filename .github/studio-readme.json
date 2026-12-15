@@ -1,0 +1,17 @@
+{
+  "title": "mihomo",
+  "description": "Panghuli Studio fork · MetaCubeX/mihomo",
+  "navigation": {
+    "Overview": "#overview",
+    "Issues": "https://github.com/panghuli-studio/mihomo/issues",
+    "Support": "#support"
+  },
+  "private": false,
+  "badges": [
+    {
+      "label": "Upstream",
+      "image": "https://img.shields.io/badge/upstream-MetaCubeX%2Fmihomo-8b5cf6?style=flat-square",
+      "url": "https://github.com/MetaCubeX/mihomo"
+    }
+  ]
+}
