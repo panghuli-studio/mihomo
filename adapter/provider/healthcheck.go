@@ -131,16 +131,27 @@ func (hc *HealthCheck) check() {
 		b := new(errgroup.Group)
 		b.SetLimit(10)
 
+		// Each URL queues its tests from its own goroutine so the URLs share the limit from the
+		// start. Queuing them one URL after another holds a group back for every earlier pass,
+		// minutes with many unreachable proxies, and a url-test group without a result stays on
+		// its first proxy.
+		var queuing sync.WaitGroup
+		queue := func(url string, option *extraOption) {
+			queuing.Add(1)
+			go func() {
+				defer queuing.Done()
+				hc.execute(b, url, id, option)
+			}()
+		}
+
 		// execute default health check
-		option := &extraOption{filters: nil, expectedStatus: hc.expectedStatus}
-		hc.execute(b, hc.url, id, option)
+		queue(hc.url, &extraOption{filters: nil, expectedStatus: hc.expectedStatus})
 
 		// execute extra health check
-		if len(hc.extra) != 0 {
-			for url, option := range hc.extra {
-				hc.execute(b, url, id, option)
-			}
+		for url, option := range hc.extra {
+			queue(url, option)
 		}
+		queuing.Wait()
 		_ = b.Wait()
 		log.Debugln("Finish A Health Checking {%s}", id)
 		return struct{}{}, nil
